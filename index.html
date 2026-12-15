@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Web Gán Nhãn & Duyệt Gold — ViMRHP Fashion</title>
+<style>
+  :root {
+    --bg: #f1f5f9; --card: #ffffff; --ink: #0f172a; --muted: #475569;
+    --border: #cbd5e1; --blue: #2563eb; --red: #dc2626; --green: #16a34a; --amber: #d97706;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); }
+  header {
+    background: linear-gradient(90deg, #0f172a, #1e3a8a 60%, #0f766e); color: #fff;
+    padding: 12px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 10px rgba(15,23,42,.2);
+  }
+  .brand { font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  .user-box { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .user-box input, .user-box select {
+    background: rgba(255,255,255,.15); color: #fff; border: 1px solid rgba(255,255,255,.35);
+    border-radius: 8px; padding: 6px 10px; font-size: 13px; font-weight: 600;
+  }
+  .user-box select option { color: #0f172a; background: #fff; }
+  .user-box input::placeholder { color: #cbd5e1; }
+  .toolbar {
+    background: #fff; border-bottom: 1px solid var(--border); padding: 10px 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .progress-wrap { display: flex; align-items: center; gap: 10px; font-size: 13.5px; flex-wrap: wrap; }
+  .bar { width: 170px; height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+  .bar > div { height: 100%; background: var(--green); transition: width .2s; }
+  .tool-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  select, input[type="text"], button {
+    font-family: inherit; font-size: 13px; border-radius: 8px; border: 1px solid var(--border); padding: 7px 11px;
+  }
+  .btn-download { background: #0f766e; color: #fff; border: none; font-weight: 700; cursor: pointer; }
+  .btn-download:hover { background: #115e59; }
+  .btn-merge { background: #7c3aed; color: #fff; border: none; font-weight: 700; cursor: pointer; }
+  .btn-merge:hover { background: #6d28d9; }
+  .btn-guide { background: #f8fafc; color: #1e3a8a; border: 1px solid #93c5fd; font-weight: 700; cursor: pointer; }
+  main { max-width: 1400px; margin: 14px auto; padding: 0 14px 40px; }
+  .kappa-banner {
+    background: #f0fdf4; border: 1px solid #86efac; border-radius: 10px; padding: 10px 14px;
+    font-size: 13px; margin-bottom: 12px; display: none; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 14px; box-shadow: 0 2px 6px rgba(15,23,42,.04);
+  }
+  .card h3 { margin: 0 0 10px; font-size: 14.5px; color: #1e3a8a; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .badge { font-size: 11.5px; padding: 3px 8px; border-radius: 99px; font-weight: 700; display: inline-block; }
+  .badge-blue { background: #dbeafe; color: #1e40af; }
+  .badge-red { background: #fee2e2; color: #b91c1c; }
+  .badge-green { background: #dcfce7; color: #15803d; }
+  .badge-amber { background: #fef3c7; color: #92400e; }
+  .img-stage {
+    width: 100%; height: 340px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 10px;
+  }
+  @media (max-width: 600px) { .img-stage { height: 250px; } }
+  .img-stage img { max-width: 100%; max-height: 100%; object-fit: contain; cursor: zoom-in; }
+  .meta-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; font-size: 13.5px; line-height: 1.5; }
+  .meta-row { margin-bottom: 6px; }
+  .meta-label { font-weight: 700; color: var(--muted); }
+  .review-text { font-size: 15px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 10px 12px; margin-top: 8px; line-height: 1.55; }
+  .ai-panel {
+    margin-top: 14px; background: #eff6ff; border: 1.5px solid #93c5fd; border-radius: 12px; padding: 12px 14px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .control-panel {
+    margin-top: 14px; background: #fff; border: 2px solid #1e3a8a; border-radius: 14px; padding: 14px 16px;
+  }
+  .ctrl-grid { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 14px; align-items: start; }
+  @media (max-width: 920px) { .ctrl-grid { grid-template-columns: 1fr; } }
+  .ctrl-title { font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+  .pill-group { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    padding: 9px 13px; border-radius: 10px; border: 1.5px solid var(--border); background: #f8fafc;
+    font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+  .pill.active-0 { background: #dcfce7; border-color: #16a34a; color: #166534; }
+  .pill.active-1 { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+  .pill.active--1 { background: #e2e8f0; border-color: #475569; color: #1e293b; }
+  .pill.active-asp { background: #dbeafe; border-color: #2563eb; color: #1e40af; }
+  .actions {
+    margin-top: 14px; padding-top: 12px; border-top: 1px solid #e2e8f0;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .btn-nav { background: #f1f5f9; border: 1px solid var(--border); padding: 9px 15px; font-weight: 600; cursor: pointer; }
+  .btn-save { background: #16a34a; color: #fff; border: none; padding: 11px 22px; font-size: 14.5px; font-weight: 700; cursor: pointer; border-radius: 10px; }
+  .btn-save:hover { background: #15803d; }
+  .btn-accept-ai { background: #2563eb; color: #fff; border: none; padding: 10px 18px; font-size: 14px; font-weight: 700; cursor: pointer; border-radius: 10px; }
+  .btn-accept-ai:hover { background: #1d4ed8; }
+  .kbd { background: #e2e8f0; border-radius: 4px; padding: 1px 5px; font-size: 11px; font-family: Consolas, monospace; color: #0f172a; }
+  .toast {
+    position: fixed; bottom: 20px; right: 20px; background: #0f172a; color: #fff;
+    padding: 10px 16px; border-radius: 10px; font-size: 13.5px; display: none; z-index: 60;
+  }
+  .modal {
+    position: fixed; inset: 0; background: rgba(15,23,42,.82); display: none;
+    align-items: center; justify-content: center; z-index: 100; padding: 16px;
+  }
+  .modal-card {
+    background: #fff; max-width: 680px; width: 100%; border-radius: 14px; padding: 20px;
+    max-height: 86vh; overflow-y: auto; line-height: 1.6; font-size: 14px;
+  }
+  .modal img { max-width: 92vw; max-height: 92vh; border-radius: 8px; cursor: zoom-out; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">🏷️ Web Duyệt Nhãn Gold — ViMRHP Fashion (Team Online)</div>
+  <div class="user-box">
+    <input id="annotator-name" type="text" placeholder="Nhập tên bạn (vd: Lan)" style="width:165px" onchange="saveProfile()" />
+    <select id="slice-select" onchange="applySlice()">
+      <option value="all">Toàn bộ (655 mẫu)</option>
+      <optgroup label="Chia 3 người (Khuyên dùng)">
+        <option value="p3_1">Người 1: Test #1–252 (252 mẫu)</option>
+        <option value="p3_2">Người 2: Test #253–505 (253 mẫu)</option>
+        <option value="p3_3">Người 3: Kiểm tra chéo Train (150 mẫu)</option>
+      </optgroup>
+      <optgroup label="Chia 4 người (Mỗi người ~164 mẫu)">
+        <option value="p4_1">Người 1/4: Test #1–168</option>
+        <option value="p4_2">Người 2/4: Test #169–336</option>
+        <option value="p4_3">Người 3/4: Test #337–505</option>
+        <option value="p4_4">Người 4/4: Kiểm tra chéo Train (150)</option>
+      </optgroup>
+      <optgroup label="Theo tập dữ liệu">
+        <option value="test_only">Chỉ Test Gold (505 mẫu)</option>
+        <option value="audit_only">Chỉ Kiểm tra chéo Train (150 mẫu)</option>
+      </optgroup>
+    </select>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="progress-wrap">
+    <strong id="pos-label">Đang tải dữ liệu...</strong>
+    <div class="bar"><div id="prog-bar" style="width:0%"></div></div>
+    <span id="prog-pct">0%</span>
+  </div>
+  <div class="tool-actions">
+    <select id="filter-mode" onchange="applyFilter(true)">
+      <option value="unreviewed">Chỉ xem mẫu CHƯA duyệt</option>
+      <option value="all">Xem TẤT CẢ trong phần của tôi</option>
+      <option value="ai_pos">Chỉ xem mẫu AI báo Lỗi (1)</option>
+      <option value="reviewed">Chỉ xem mẫu ĐÃ duyệt</option>
+    </select>
+    <input id="jump-input" type="text" placeholder="STT / review_id..." style="width:130px" onkeydown="if(event.key==='Enter') jumpTo()" />
+    <button class="btn-guide" onclick="openGuide()">📖 Quy tắc</button>
+    <button class="btn-download" onclick="downloadMyJson()">⬇️ Tải kết quả của tôi (.json)</button>
+    <button class="btn-merge" onclick="document.getElementById('merge-file-input').click()">📂 Gộp file cả team</button>
+    <input id="merge-file-input" type="file" accept=".json" multiple style="display:none" onchange="mergeTeamFiles(event)" />
+  </div>
+</div>
+
+<main>
+  <div id="kappa-banner" class="kappa-banner">
+    <div><strong>📊 Kiểm tra chéo Train Silver vs Người duyệt (Cohen's Kappa):</strong></div>
+    <div id="kappa-text">Chưa có mẫu kiểm tra chéo nào được duyệt.</div>
+  </div>
+
+  <div id="empty-state" class="card" style="display:none; text-align:center; padding:42px;">
+    <h2>🎉 Tuyệt vời! Bạn đã duyệt xong toàn bộ mẫu trong phần được chọn!</h2>
+    <p>Hãy bấm nút <strong>⬇️ Tải kết quả của tôi (.json)</strong> ở góc trên để gửi file nhẹ (~25 KB) vào nhóm Zalo cho trưởng nhóm nhé.</p>
+  </div>
+
+  <div id="workspace" style="display:none;">
+    <div class="grid">
+      <div class="card">
+        <h3>
+          <span>📢 PHÍA QUẢNG CÁO (SHOP)</span>
+          <span id="ad-subcat" class="badge badge-blue"></span>
+        </h3>
+        <div class="img-stage"><img id="ad-main-img" src="" alt="Ảnh quảng cáo" onclick="zoomImg(this.src)" /></div>
+        <div class="meta-box">
+          <div class="meta-row"><span class="meta-label">Tên sản phẩm:</span> <span id="ad-name"></span></div>
+          <div class="meta-row"><span class="meta-label">Khách mua phân loại:</span> <span id="ad-variant" class="badge badge-amber"></span></div>
+          <div class="meta-row"><span class="meta-label">Chữ OCR ảnh QC:</span> <span id="ad-ocr"></span></div>
+          <div class="meta-row"><span class="meta-label">Mô tả ảnh QC (AI):</span> <span id="ad-caption"></span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>
+          <span>💬 PHÍA PHẢN HỒI KHÁCH HÀNG (THỰC TẾ)</span>
+          <span>
+            <span id="rev-group" class="badge badge-blue"></span>
+            <span id="rev-rating" class="badge badge-amber"></span>
+            <span id="rev-status" class="badge badge-green"></span>
+          </span>
+        </h3>
+        <div class="img-stage"><img id="rev-main-img" src="" alt="Ảnh khách chụp" onclick="zoomImg(this.src)" /></div>
+        <div class="meta-box">
+          <div class="meta-row"><span class="meta-label">Chi tiết:</span> <span id="rev-meta"></span></div>
+          <div class="meta-row"><span class="meta-label">Thẻ Shopee:</span> <span id="rev-tags"></span></div>
+          <div class="review-text"><strong>Bình luận:</strong> <span id="rev-text"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ai-panel">
+      <div>
+        <strong>🤖 Gợi ý từ Gemini 3.5 Flash Lite:</strong>
+        <span id="ai-badges" style="margin-left:8px;"></span>
+        <div style="margin-top:4px; font-size:13.5px; color:#1e3a8a;" id="ai-reason"></div>
+      </div>
+      <button class="btn-accept-ai" onclick="acceptAiAndNext()">⚡ Đồng ý gợi ý AI & Sang tiếp (<span class="kbd">Enter</span>)</button>
+    </div>
+
+    <div class="control-panel">
+      <div class="ctrl-grid">
+        <div>
+          <div class="ctrl-title">1. Sai lệch Hình ảnh (<code>visual_inconsistency</code>) — phím <span class="kbd">V</span></div>
+          <div class="pill-group" id="vis-group">
+            <button class="pill" data-v="0" onclick="setVis(0)">0: Khớp ảnh</button>
+            <button class="pill" data-v="1" onclick="setVis(1)">1: Lệch ảnh</button>
+            <button class="pill" data-v="-1" onclick="setVis(-1)">-1: Ảnh mờ/ẩn</button>
+          </div>
+        </div>
+        <div>
+          <div class="ctrl-title">2. Sai lệch Mô tả (<code>textual_inconsistency</code>) — phím <span class="kbd">T</span></div>
+          <div class="pill-group" id="txt-group">
+            <button class="pill" data-t="0" onclick="setTxt(0)">0: Khớp mô tả</button>
+            <button class="pill" data-t="1" onclick="setTxt(1)">1: Lệch mô tả</button>
+          </div>
+          <div style="margin-top:8px; font-size:13px;">
+            ⇒ Tổng thể: <strong id="overall-preview"></strong>
+          </div>
+        </div>
+        <div>
+          <div class="ctrl-title">3. Khía cạnh sai lệch (phím <span class="kbd">1</span>–<span class="kbd">5</span>)</div>
+          <div class="pill-group" id="asp-group">
+            <button class="pill" data-a="color" onclick="toggleAsp('color')">1. Màu sắc</button>
+            <button class="pill" data-a="material" onclick="toggleAsp('material')">2. Chất liệu</button>
+            <button class="pill" data-a="size_fit" onclick="toggleAsp('size_fit')">3. Form/Size</button>
+            <button class="pill" data-a="design" onclick="toggleAsp('design')">4. Kiểu dáng</button>
+            <button class="pill" data-a="defect" onclick="toggleAsp('defect')">5. Lỗi hỏng</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <button class="btn-nav" onclick="step(-1)">⬅ Trước (<span class="kbd">←</span>)</button>
+          <button class="btn-nav" onclick="step(1)">Bỏ qua ➡ (<span class="kbd">→</span>)</button>
+          <input id="human-note" type="text" placeholder="Ghi chú ngắn (tùy chọn)..." style="width:220px" />
+        </div>
+        <button class="btn-save" onclick="saveCurrentAndNext()">✅ Lưu nhãn Gold & Sang tiếp (<span class="kbd">Space</span> / <span class="kbd">Enter</span>)</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="toast" class="toast"></div>
+<div id="img-modal" class="modal" onclick="this.style.display='none'"><img id="modal-img" src="" /></div>
+<div id="guide-modal" class="modal" onclick="if(event.target===this) this.style.display='none'">
+  <div class="modal-card">
+    <h2 style="margin-top:0; color:#1e3a8a;">📖 Quy tắc Duyệt Nhãn Chuẩn (Cả team đọc kỹ)</h2>
+    <ul>
+      <li><strong>Không nhìn số sao để đoán:</strong> Nếu khách bấm 5★ nhưng bình luận vẫn chê <em>"hơi mỏng, hơi nóng, hơi ngắn"</em> → vẫn chọn <strong>Lệch mô tả = 1</strong>. Ngược lại, 1★ chỉ vì <em>shipper giao chậm</em> mà hàng vẫn đúng → chọn <strong>0</strong>.</li>
+      <li><strong>Sai lệch Hình ảnh (<code>visual_inconsistency</code>):</strong>
+        <ul>
+          <li><strong>0 (Khớp):</strong> Màu, kiểu dáng, họa tiết cơ bản giống ảnh mẫu (chấp nhận ảnh điện thoại tối/góc xấu).</li>
+          <li><strong>1 (Lệch ảnh):</strong> Sai màu rõ rệt, sai mẫu/logo, sai form (vd tay áo không ôm như ảnh) hoặc lộ vết rách/vỡ/bẩn.</li>
+          <li><strong>-1 (Mờ/Ẩn):</strong> Ảnh chụp bao bì chưa mở, màn hình đen, ảnh mờ hoặc không liên quan sản phẩm.</li>
+        </ul>
+      </li>
+      <li><strong>Sai lệch Mô tả (<code>textual_inconsistency</code>):</strong> <strong>1</strong> nếu khách phàn nàn về chất liệu, độ dày, kích thước/form, màu sắc, sai mẫu hoặc lỗi gia công; <strong>0</strong> nếu hài lòng.</li>
+      <li><strong>Lưu tự động:</strong> Mỗi lần bấm <code>Enter</code> / <code>Space</code> sẽ lưu ngay vào trình duyệt (tắt máy mở lại không mất). Làm xong bấm <strong>⬇️ Tải kết quả của tôi (.json)</strong> gửi vào nhóm Zalo!</li>
+    </ul>
+    <button class="btn-accept-ai" onclick="document.getElementById('guide-modal').style.display='none'">Đã hiểu, đóng hướng dẫn</button>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'vimrhp_fashion_gold_v1';
+const PROFILE_KEY = 'vimrhp_fashion_profile_v1';
+
+let rawItems = [];
+let sliceItems = [];
+let filteredItems = [];
+let curIdx = 0;
+let annotations = {};
+let formState = { vis: 0, txt: 0, aspects: [] };
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => { el.style.display = 'none'; }, 2200);
+}
+
+function zoomImg(src) {
+  document.getElementById('modal-img').src = src;
+  document.getElementById('img-modal').style.display = 'flex';
+}
+
+function openGuide() {
+  document.getElementById('guide-modal').style.display = 'flex';
+}
+
+function loadLocal() {
+  try { annotations = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { annotations = {}; }
+  try {
+    const p = JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}');
+    if (p.name) document.getElementById('annotator-name').value = p.name;
+    if (p.slice) document.getElementById('slice-select').value = p.slice;
+  } catch {}
+}
+
+function saveLocal() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(annotations));
+}
+
+function saveProfile() {
+  localStorage.setItem(PROFILE_KEY, JSON.stringify({
+    name: document.getElementById('annotator-name').value.trim(),
+    slice: document.getElementById('slice-select').value,
+  }));
+}
+
+function computeKappa(pairs) {
+  const n = pairs.length;
+  if (!n) return { n: 0, pct: 0, kappa: 0 };
+  let tp = 0, tn = 0, fp = 0, fn = 0;
+  for (const [h, a] of pairs) {
+    if (h === 1 && a === 1) tp++;
+    else if (h === 0 && a === 0) tn++;
+    else if (h === 0 && a === 1) fp++;
+    else fn++;
+  }
+  const po = (tp + tn) / n;
+  const pe = ((tp + fn) / n) * ((tp + fp) / n) + ((tn + fp) / n) * ((tn + fn) / n);
+  const k = pe >= 1 ? 1 : (po - pe) / (1 - pe);
+  return { n, pct: (po * 100).toFixed(1), kappa: k.toFixed(4) };
+}
+
+function updateKappaBanner() {
+  const auditItems = rawItems.filter((x) => x.group === 'train_audit');
+  const ovP = [], txP = [], viP = [];
+  for (const it of auditItems) {
+    const g = annotations[it.review_id];
+    if (!g) continue;
+    ovP.push([g.overall_inconsistency, it.ai_ov]);
+    txP.push([g.textual_inconsistency, it.ai_txt]);
+    if (g.visual_inconsistency !== -1 && it.ai_vis !== -1) viP.push([g.visual_inconsistency, it.ai_vis]);
+  }
+  const show = sliceItems.some((x) => x.group === 'train_audit') || ovP.length > 0;
+  const el = document.getElementById('kappa-banner');
+  el.style.display = show ? 'flex' : 'none';
+  if (show) {
+    const ko = computeKappa(ovP), kt = computeKappa(txP), kv = computeKappa(viP);
+    document.getElementById('kappa-text').innerHTML =
+      'Đã kiểm tra <strong>' + ko.n + '/150</strong> mẫu | ' +
+      'Overall: <strong>' + ko.pct + '%</strong> (κ = <strong>' + ko.kappa + '</strong>) | ' +
+      'Textual: <strong>' + kt.pct + '%</strong> (κ = <strong>' + kt.kappa + '</strong>) | ' +
+      'Visual: <strong>' + kv.pct + '%</strong> (κ = <strong>' + kv.kappa + '</strong>)';
+  }
+}
+
+function applySlice() {
+  saveProfile();
+  const v = document.getElementById('slice-select').value;
+  const testOnly = rawItems.filter((x) => x.group === 'test');
+  const auditOnly = rawItems.filter((x) => x.group === 'train_audit');
+
+  if (v === 'all') sliceItems = rawItems.slice();
+  else if (v === 'test_only') sliceItems = testOnly;
+  else if (v === 'audit_only') sliceItems = auditOnly;
+  else if (v === 'p3_1') sliceItems = testOnly.slice(0, 252);
+  else if (v === 'p3_2') sliceItems = testOnly.slice(252);
+  else if (v === 'p3_3') sliceItems = auditOnly;
+  else if (v === 'p4_1') sliceItems = testOnly.slice(0, 168);
+  else if (v === 'p4_2') sliceItems = testOnly.slice(168, 336);
+  else if (v === 'p4_3') sliceItems = testOnly.slice(336);
+  else if (v === 'p4_4') sliceItems = auditOnly;
+  else sliceItems = rawItems.slice();
+
+  updateKappaBanner();
+  applyFilter(true);
+}
+
+function applyFilter(resetIdx = true) {
+  const mode = document.getElementById('filter-mode').value;
+  if (mode === 'unreviewed') filteredItems = sliceItems.filter((x) => !annotations[x.review_id]);
+  else if (mode === 'reviewed') filteredItems = sliceItems.filter((x) => Boolean(annotations[x.review_id]));
+  else if (mode === 'ai_pos') filteredItems = sliceItems.filter((x) => x.ai_ov === 1);
+  else filteredItems = sliceItems.slice();
+
+  if (resetIdx) curIdx = 0;
+  if (curIdx >= filteredItems.length) curIdx = Math.max(0, filteredItems.length - 1);
+  renderCurrent();
+}
+
+function renderPills() {
+  document.querySelectorAll('#vis-group .pill').forEach((b) => {
+    const v = Number(b.dataset.v);
+    b.className = 'pill' + (formState.vis === v ? ' active-' + v : '');
+  });
+  document.querySelectorAll('#txt-group .pill').forEach((b) => {
+    const t = Number(b.dataset.t);
+    b.className = 'pill' + (formState.txt === t ? ' active-' + t : '');
+  });
+  const ov = (formState.vis === 1 || formState.txt === 1) ? 1 : 0;
+  if (ov === 0) formState.aspects = [];
+  document.getElementById('overall-preview').innerHTML =
+    ov === 1
+      ? '<span class="badge badge-red">1 – KHÔNG NHẤT QUÁN</span>'
+      : '<span class="badge badge-green">0 – NHẤT QUÁN</span>';
+
+  document.querySelectorAll('#asp-group .pill').forEach((b) => {
+    b.className = 'pill' + (formState.aspects.includes(b.dataset.a) ? ' active-asp' : '');
+  });
+}
+
+function setVis(v) { formState.vis = v; renderPills(); }
+function setTxt(t) { formState.txt = t; renderPills(); }
+function toggleAsp(a) {
+  if (formState.vis !== 1 && formState.txt !== 1) formState.txt = 1;
+  const i = formState.aspects.indexOf(a);
+  if (i >= 0) formState.aspects.splice(i, 1);
+  else formState.aspects.push(a);
+  renderPills();
+}
+
+function renderCurrent() {
+  const doneInSlice = sliceItems.filter((x) => Boolean(annotations[x.review_id])).length;
+  const pct = sliceItems.length ? Math.round((doneInSlice / sliceItems.length) * 100) : 0;
+  document.getElementById('prog-bar').style.width = pct + '%';
+  document.getElementById('prog-pct').textContent = doneInSlice + '/' + sliceItems.length + ' (' + pct + '%)';
+
+  if (!filteredItems.length) {
+    document.getElementById('workspace').style.display = 'none';
+    document.getElementById('empty-state').style.display = 'block';
+    document.getElementById('pos-label').textContent = 'Mẫu 0 / 0';
+    return;
+  }
+
+  document.getElementById('workspace').style.display = 'block';
+  document.getElementById('empty-state').style.display = 'none';
+  document.getElementById('pos-label').textContent = 'Mẫu ' + (curIdx + 1) + ' / ' + filteredItems.length;
+
+  const it = filteredItems[curIdx];
+  const saved = annotations[it.review_id];
+  formState = {
+    vis: saved ? saved.visual_inconsistency : Number(it.ai_vis ?? 0),
+    txt: saved ? saved.textual_inconsistency : Number(it.ai_txt ?? 0),
+    aspects: saved ? (saved.inconsistency_aspects || []).slice() : (it.ai_asp || []).slice(),
+  };
+
+  document.getElementById('ad-subcat').textContent = it.sub_category;
+  document.getElementById('ad-main-img').src = 'images/' + it.ad_img;
+  document.getElementById('ad-name').textContent = it.product_name;
+  document.getElementById('ad-variant').textContent = it.variant || '(không rõ)';
+  document.getElementById('ad-ocr').textContent = it.ocr || '(không có chữ trên ảnh)';
+  document.getElementById('ad-caption').textContent = it.caption || '(trống)';
+
+  document.getElementById('rev-group').textContent = it.group === 'test' ? 'TEST #' + it.idx : 'TRAIN AUDIT #' + it.idx;
+  document.getElementById('rev-rating').textContent = it.rating + '★ (CL:' + (it.pq_rating ?? '?') + ' | Giao:' + (it.del_rating ?? '?') + ')';
+  const st = document.getElementById('rev-status');
+  st.textContent = saved ? 'ĐÃ DUYỆT GOLD' : 'CHƯA DUYỆT';
+  st.className = 'badge ' + (saved ? 'badge-green' : 'badge-amber');
+
+  document.getElementById('rev-main-img').src = 'images/' + it.rev_img;
+  document.getElementById('rev-meta').textContent = 'review_id=' + it.review_id + ' | product_id=' + it.product_id + ' | shop_id=' + it.shop_id;
+  document.getElementById('rev-tags').textContent = JSON.stringify(it.tags || {});
+  document.getElementById('rev-text').textContent = it.review_text;
+
+  document.getElementById('ai-badges').innerHTML =
+    it.has_ai
+      ? '<span class="badge ' + (it.ai_ov === 1 ? 'badge-red' : 'badge-green') + '">Overall=' + it.ai_ov + '</span> ' +
+        '<span class="badge badge-blue">Visual=' + it.ai_vis + '</span> ' +
+        '<span class="badge badge-blue">Textual=' + it.ai_txt + '</span> ' +
+        (it.ai_asp.length ? '<span class="badge badge-amber">' + it.ai_asp.join(', ') + '</span>' : '')
+      : '<span class="badge badge-amber">Chưa có gợi ý AI</span>';
+  document.getElementById('ai-reason').textContent = it.ai_reason ? 'Lý do AI: "' + it.ai_reason + '"' : '';
+  document.getElementById('human-note').value = saved ? (saved.note || '') : '';
+
+  renderPills();
+}
+
+function commitSave(vis, txt, aspects) {
+  if (!filteredItems.length) return;
+  const it = filteredItems[curIdx];
+  const ov = (vis === 1 || txt === 1) ? 1 : 0;
+  annotations[it.review_id] = {
+    visual_inconsistency: vis,
+    textual_inconsistency: txt,
+    overall_inconsistency: ov,
+    inconsistency_aspects: ov === 1 ? aspects : [],
+    note: document.getElementById('human-note').value.trim(),
+    annotator: document.getElementById('annotator-name').value.trim() || 'member',
+    updated_at: new Date().toISOString(),
+  };
+  saveLocal();
+  updateKappaBanner();
+
+  const mode = document.getElementById('filter-mode').value;
+  if (mode === 'unreviewed') {
+    filteredItems.splice(curIdx, 1);
+    if (curIdx >= filteredItems.length) curIdx = Math.max(0, filteredItems.length - 1);
+  } else if (curIdx < filteredItems.length - 1) {
+    curIdx++;
+  }
+  showToast('✅ Đã lưu Gold cho mẫu ' + it.review_id);
+  renderCurrent();
+}
+
+function saveCurrentAndNext() {
+  commitSave(formState.vis, formState.txt, formState.aspects.slice());
+}
+
+function acceptAiAndNext() {
+  if (!filteredItems.length) return;
+  const it = filteredItems[curIdx];
+  commitSave(Number(it.ai_vis ?? 0), Number(it.ai_txt ?? 0), (it.ai_asp || []).slice());
+}
+
+function step(delta) {
+  if (!filteredItems.length) return;
+  curIdx = Math.max(0, Math.min(filteredItems.length - 1, curIdx + delta));
+  renderCurrent();
+}
+
+function jumpTo() {
+  const q = document.getElementById('jump-input').value.trim();
+  if (!q) return;
+  const n = Number(q);
+  if (!Number.isNaN(n) && n >= 1 && n <= filteredItems.length) {
+    curIdx = n - 1;
+    renderCurrent();
+    return;
+  }
+  const idx = filteredItems.findIndex((x) => x.review_id.includes(q));
+  if (idx >= 0) { curIdx = idx; renderCurrent(); }
+  else showToast('Không tìm thấy ' + q);
+}
+
+function downloadJsonFile(filename, dataObj) {
+  const blob = new Blob([JSON.stringify(dataObj, null, 2)], { type: 'application/json;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function downloadMyJson() {
+  const count = Object.keys(annotations).length;
+  if (!count) { alert('Bạn chưa duyệt mẫu nào!'); return; }
+  const name = (document.getElementById('annotator-name').value.trim() || 'member').replace(/[^a-zA-Z0-9_-]/g, '_');
+  const day = new Date().toISOString().slice(0, 10);
+  downloadJsonFile('gold_' + name + '_' + day + '.json', annotations);
+  showToast('⬇️ Đã tải file kết quả (' + count + ' mẫu)!');
+}
+
+async function mergeTeamFiles(ev) {
+  const files = Array.from(ev.target.files || []);
+  if (!files.length) return;
+  let merged = { ...annotations };
+  let added = 0;
+  for (const f of files) {
+    try {
+      const obj = JSON.parse(await f.text());
+      for (const [rid, val] of Object.entries(obj)) {
+        if (!merged[rid] || (val.updated_at || '') >= (merged[rid].updated_at || '')) {
+          merged[rid] = val;
+          added++;
+        }
+      }
+    } catch (e) {
+      alert('Lỗi đọc file ' + f.name + ': ' + e.message);
+    }
+  }
+  annotations = merged;
+  saveLocal();
+  updateKappaBanner();
+  applyFilter(false);
+  const totalMerged = Object.keys(annotations).length;
+  downloadJsonFile('gold_annotations_merged.json', annotations);
+  alert(
+    'GỘP THÀNH CÔNG ' + files.length + ' FILE!\n\n' +
+    '• Tổng số mẫu Gold sau khi gộp: ' + totalMerged + ' / 655 mẫu.\n' +
+    '• Đã tự động tải xuống file gold_annotations_merged.json.\n' +
+    '• Copy file này vào data/processed/gold_annotations.json trên máy chính để xuất dữ liệu huấn luyện!'
+  );
+  ev.target.value = '';
+}
+
+document.addEventListener('keydown', (e) => {
+  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); saveCurrentAndNext(); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+  else if (e.key.toLowerCase() === 'v') {
+    const order = [0, 1, -1];
+    setVis(order[(order.indexOf(formState.vis) + 1) % order.length]);
+  }
+  else if (e.key.toLowerCase() === 't') { setTxt(formState.txt === 1 ? 0 : 1); }
+  else if (['1','2','3','4','5'].includes(e.key)) {
+    const map = { '1':'color', '2':'material', '3':'size_fit', '4':'design', '5':'defect' };
+    toggleAsp(map[e.key]);
+  }
+});
+
+(async function init() {
+  loadLocal();
+  try {
+    const res = await fetch('data/items.json');
+    rawItems = await res.json();
+    applySlice();
+  } catch (e) {
+    document.getElementById('pos-label').textContent = 'Lỗi tải data/items.json: ' + e.message;
+  }
+})();
+</script>
+</body>
+</html>
