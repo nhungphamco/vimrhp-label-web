@@ -7,8 +7,8 @@
 2. Vào [vercel.com](https://vercel.com/) → **Add New Project** → chọn repo vừa tạo → giữ nguyên cấu hình mặc định (Framework Preset: `Other`) → bấm **Deploy**.
 3. Copy link `https://xxx.vercel.app` gửi cho cả team!
 
-## Cách cả team làm việc không giẫm chân nhau
-1. Mỗi bạn nhập tên ở góc trên phải và chọn đúng phần được phân công (ví dụ chia 3 người: *Người 1: Test #1–252*, *Người 2: Test #253–505*, *Người 3: Kiểm tra chéo Train 150*).
-2. Tiến độ lưu tự động trong trình duyệt (`localStorage`). Phím tắt: `Enter`/`Space` (lưu & sang tiếp), `V` (đổi nhãn ảnh), `T` (đổi nhãn chữ), `1`–`5` (chọn khía cạnh).
-3. Làm xong, mỗi bạn bấm **⬇️ Tải kết quả của tôi (.json)** (~25 KB) gửi vào nhóm Zalo.
-4. Trưởng nhóm bấm **📂 Gộp file cả team** ngay trên Web (hoặc chạy `node scripts/merge_team_gold.mjs` trên máy tính) để gộp thành file huấn luyện hoàn chỉnh + tự tính hệ số **Cohen's Kappa**.
+## Tính năng chính
+1. **Đăng nhập & Đăng ký tài khoản:** Mỗi thành viên tạo tài khoản riêng (tiến độ duyệt lưu tách biệt theo tài khoản trên trình duyệt, tự động giữ lại dữ liệu đã duyệt trước đó nếu có).
+2. **Đủ ảnh quảng cáo + sửa ảnh SigLIP chọn sai:** Hiển thị toàn bộ ảnh quảng cáo của sản phẩm kèm nhãn **AI** đánh dấu ảnh `SigLIP` chọn; nếu ghép nhầm màu, chỉ cần click chọn lại đúng ảnh quảng cáo rồi bấm Lưu.
+3. **Chia phần không giẫm chân nhau:** Chọn phần phụ trách (chia 3 hoặc 4 người), phím tắt `Enter`/`Space` (lưu & sang tiếp), `V` (đổi nhãn ảnh), `T` (đổi nhãn chữ), `1`–`5` (chọn khía cạnh).
+4. **Xuất & Gộp nhóm:** Xong việc mỗi bạn bấm **⬇️ Tải kết quả của tôi (.json)** gửi vào nhóm Zalo; trưởng nhóm bấm **📂 Gộp file cả team** hoặc chạy `node scripts/merge_team_gold.mjs` để tạo file huấn luyện hoàn chỉnh, tự loại review `spam` và tự tính **Cohen's Kappa** + độ chính xác ghép ảnh **SigLIP**.

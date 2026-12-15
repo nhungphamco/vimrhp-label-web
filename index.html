@@ -11,19 +11,69 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); }
+
+  /* ===== AUTH SCREEN ===== */
+  .auth-screen {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%);
+  }
+  .auth-card {
+    background: #fff; width: 100%; max-width: 430px; border-radius: 18px; padding: 26px 28px;
+    box-shadow: 0 20px 50px rgba(15,23,42,.35);
+  }
+  .auth-title { margin: 0 0 6px; font-size: 20px; color: #0f172a; text-align: center; }
+  .auth-sub { margin: 0 0 18px; font-size: 13px; color: var(--muted); text-align: center; }
+  .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #f1f5f9; padding: 4px; border-radius: 10px; margin-bottom: 18px; }
+  .auth-tab {
+    border: none; background: transparent; padding: 9px; border-radius: 8px; font-weight: 700;
+    font-size: 13.5px; color: var(--muted); cursor: pointer;
+  }
+  .auth-tab.active { background: #fff; color: #1e3a8a; box-shadow: 0 1px 4px rgba(15,23,42,.12); }
+  .field { margin-bottom: 13px; }
+  .field label { display: block; font-size: 12.5px; font-weight: 700; color: #334155; margin-bottom: 5px; }
+  .field input, .field select {
+    width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 14px;
+  }
+  .field input:focus, .field select:focus { outline: none; border-color: var(--blue); }
+  .auth-err {
+    background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; font-size: 12.5px;
+    padding: 8px 10px; border-radius: 8px; margin-bottom: 12px; display: none;
+  }
+  .btn-primary {
+    width: 100%; background: #1e3a8a; color: #fff; border: none; padding: 11px; border-radius: 10px;
+    font-size: 14.5px; font-weight: 700; cursor: pointer;
+  }
+  .btn-primary:hover { background: #1d4ed8; }
+  .auth-note { margin-top: 14px; font-size: 12px; color: var(--muted); background: #f8fafc; border-radius: 8px; padding: 9px 11px; line-height: 1.5; }
+
+  /* ===== MAIN APP ===== */
+  #app-shell { display: none; }
   header {
     background: linear-gradient(90deg, #0f172a, #1e3a8a 60%, #0f766e); color: #fff;
-    padding: 12px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 11px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 10px rgba(15,23,42,.2);
   }
-  .brand { font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  .brand { font-weight: 700; font-size: 15.5px; display: flex; align-items: center; gap: 8px; }
   .user-box { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-  .user-box input, .user-box select {
+  .user-pill {
+    display: flex; align-items: center; gap: 7px; background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.3); padding: 4px 10px 4px 5px; border-radius: 99px; font-size: 13px; font-weight: 600;
+  }
+  .avatar {
+    width: 24px; height: 24px; border-radius: 50%; background: #38bdf8; color: #0f172a;
+    display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px;
+  }
+  .user-box select {
     background: rgba(255,255,255,.15); color: #fff; border: 1px solid rgba(255,255,255,.35);
     border-radius: 8px; padding: 6px 10px; font-size: 13px; font-weight: 600;
   }
   .user-box select option { color: #0f172a; background: #fff; }
-  .user-box input::placeholder { color: #cbd5e1; }
+  .btn-logout {
+    background: rgba(239,68,68,.2); color: #fecaca; border: 1px solid rgba(252,165,165,.45);
+    padding: 6px 11px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .btn-logout:hover { background: #dc2626; color: #fff; }
+
   .toolbar {
     background: #fff; border-bottom: 1px solid var(--border); padding: 10px 18px;
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
@@ -40,7 +90,7 @@
   .btn-merge { background: #7c3aed; color: #fff; border: none; font-weight: 700; cursor: pointer; }
   .btn-merge:hover { background: #6d28d9; }
   .btn-guide { background: #f8fafc; color: #1e3a8a; border: 1px solid #93c5fd; font-weight: 700; cursor: pointer; }
-  main { max-width: 1400px; margin: 14px auto; padding: 0 14px 40px; }
+  main { max-width: 1420px; margin: 14px auto; padding: 0 14px 40px; }
   .kappa-banner {
     background: #f0fdf4; border: 1px solid #86efac; border-radius: 10px; padding: 10px 14px;
     font-size: 13px; margin-bottom: 12px; display: none; justify-content: space-between; flex-wrap: wrap; gap: 8px;
@@ -57,12 +107,40 @@
   .badge-red { background: #fee2e2; color: #b91c1c; }
   .badge-green { background: #dcfce7; color: #15803d; }
   .badge-amber { background: #fef3c7; color: #92400e; }
+  .badge-purple { background: #ede9fe; color: #5b21b6; }
   .img-stage {
-    width: 100%; height: 340px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
-    display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 10px;
+    width: 100%; height: 320px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 8px; position: relative;
   }
-  @media (max-width: 600px) { .img-stage { height: 250px; } }
+  @media (max-width: 600px) { .img-stage { height: 240px; } }
   .img-stage img { max-width: 100%; max-height: 100%; object-fit: contain; cursor: zoom-in; }
+  .img-tag-overlay {
+    position: absolute; top: 8px; left: 8px; font-size: 11.5px; font-weight: 700;
+    padding: 4px 9px; border-radius: 99px; box-shadow: 0 2px 6px rgba(0,0,0,.15);
+  }
+  .ad-picker-bar {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    margin-bottom: 6px; font-size: 12.5px; color: var(--muted); flex-wrap: wrap;
+  }
+  .btn-reset-siglip {
+    background: #eff6ff; color: #1d4ed8; border: 1px solid #93c5fd; padding: 3px 8px;
+    font-size: 11.5px; font-weight: 700; cursor: pointer; display: none;
+  }
+  .thumbs {
+    display: flex; gap: 7px; overflow-x: auto; padding: 4px 2px 8px; margin-bottom: 8px;
+  }
+  .thumb-wrap {
+    position: relative; flex: 0 0 auto; width: 62px; height: 62px; border-radius: 8px;
+    border: 2.5px solid #e2e8f0; overflow: hidden; cursor: pointer; background: #fff;
+  }
+  .thumb-wrap.selected { border-color: #2563eb; box-shadow: 0 0 0 2px #bfdbfe; }
+  .thumb-wrap.is-siglip { border-color: #0d9488; }
+  .thumb-wrap.selected.is-siglip { border-color: #2563eb; }
+  .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb-ai-chip {
+    position: absolute; bottom: 0; left: 0; right: 0; background: rgba(13,148,136,.9);
+    color: #fff; font-size: 9.5px; font-weight: 800; text-align: center; line-height: 14px;
+  }
   .meta-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; font-size: 13.5px; line-height: 1.5; }
   .meta-row { margin-bottom: 6px; }
   .meta-label { font-weight: 700; color: var(--muted); }
@@ -105,195 +183,417 @@
     align-items: center; justify-content: center; z-index: 100; padding: 16px;
   }
   .modal-card {
-    background: #fff; max-width: 680px; width: 100%; border-radius: 14px; padding: 20px;
+    background: #fff; max-width: 700px; width: 100%; border-radius: 14px; padding: 20px;
     max-height: 86vh; overflow-y: auto; line-height: 1.6; font-size: 14px;
   }
   .modal img { max-width: 92vw; max-height: 92vh; border-radius: 8px; cursor: zoom-out; }
 </style>
 </head>
 <body>
-<header>
-  <div class="brand">🏷️ Web Duyệt Nhãn Gold — ViMRHP Fashion (Team Online)</div>
-  <div class="user-box">
-    <input id="annotator-name" type="text" placeholder="Nhập tên bạn (vd: Lan)" style="width:165px" onchange="saveProfile()" />
-    <select id="slice-select" onchange="applySlice()">
-      <option value="all">Toàn bộ (655 mẫu)</option>
-      <optgroup label="Chia 3 người (Khuyên dùng)">
-        <option value="p3_1">Người 1: Test #1–252 (252 mẫu)</option>
-        <option value="p3_2">Người 2: Test #253–505 (253 mẫu)</option>
-        <option value="p3_3">Người 3: Kiểm tra chéo Train (150 mẫu)</option>
-      </optgroup>
-      <optgroup label="Chia 4 người (Mỗi người ~164 mẫu)">
-        <option value="p4_1">Người 1/4: Test #1–168</option>
-        <option value="p4_2">Người 2/4: Test #169–336</option>
-        <option value="p4_3">Người 3/4: Test #337–505</option>
-        <option value="p4_4">Người 4/4: Kiểm tra chéo Train (150)</option>
-      </optgroup>
-      <optgroup label="Theo tập dữ liệu">
-        <option value="test_only">Chỉ Test Gold (505 mẫu)</option>
-        <option value="audit_only">Chỉ Kiểm tra chéo Train (150 mẫu)</option>
-      </optgroup>
-    </select>
-  </div>
-</header>
 
-<div class="toolbar">
-  <div class="progress-wrap">
-    <strong id="pos-label">Đang tải dữ liệu...</strong>
-    <div class="bar"><div id="prog-bar" style="width:0%"></div></div>
-    <span id="prog-pct">0%</span>
-  </div>
-  <div class="tool-actions">
-    <select id="filter-mode" onchange="applyFilter(true)">
-      <option value="unreviewed">Chỉ xem mẫu CHƯA duyệt</option>
-      <option value="all">Xem TẤT CẢ trong phần của tôi</option>
-      <option value="ai_pos">Chỉ xem mẫu AI báo Lỗi (1)</option>
-      <option value="reviewed">Chỉ xem mẫu ĐÃ duyệt</option>
-    </select>
-    <input id="jump-input" type="text" placeholder="STT / review_id..." style="width:130px" onkeydown="if(event.key==='Enter') jumpTo()" />
-    <button class="btn-guide" onclick="openGuide()">📖 Quy tắc</button>
-    <button class="btn-download" onclick="downloadMyJson()">⬇️ Tải kết quả của tôi (.json)</button>
-    <button class="btn-merge" onclick="document.getElementById('merge-file-input').click()">📂 Gộp file cả team</button>
-    <input id="merge-file-input" type="file" accept=".json" multiple style="display:none" onchange="mergeTeamFiles(event)" />
+<!-- ==================== AUTH SCREEN ==================== -->
+<div id="auth-screen" class="auth-screen">
+  <div class="auth-card">
+    <h1 class="auth-title">🏷️ ViMRHP Fashion Reviewer</h1>
+    <p class="auth-sub">Hệ thống duyệt nhãn Gold &amp; kiểm định ảnh SigLIP cho nhóm nghiên cứu</p>
+
+    <div class="auth-tabs">
+      <button id="tab-login" class="auth-tab active" onclick="setAuthTab('login')">Đăng nhập</button>
+      <button id="tab-register" class="auth-tab" onclick="setAuthTab('register')">Đăng ký tài khoản</button>
+    </div>
+
+    <div id="auth-err" class="auth-err"></div>
+
+    <!-- LOGIN FORM -->
+    <form id="login-form" onsubmit="handleLogin(event)">
+      <div class="field">
+        <label>Tên đăng nhập</label>
+        <input id="login-user" type="text" placeholder="vd: nhung" required autocomplete="username" />
+      </div>
+      <div class="field">
+        <label>Mật khẩu</label>
+        <input id="login-pass" type="password" placeholder="Nhập mật khẩu..." required autocomplete="current-password" />
+      </div>
+      <button type="submit" class="btn-primary">Đăng nhập vào khu vực duyệt nhãn</button>
+    </form>
+
+    <!-- REGISTER FORM -->
+    <form id="register-form" style="display:none;" onsubmit="handleRegister(event)">
+      <div class="field">
+        <label>Họ và tên hiển thị</label>
+        <input id="reg-fullname" type="text" placeholder="vd: Phạm Thị Nhung" required />
+      </div>
+      <div class="field">
+        <label>Tên đăng nhập (không dấu, không khoảng trắng)</label>
+        <input id="reg-user" type="text" placeholder="vd: nhung" required autocomplete="username" />
+      </div>
+      <div class="field">
+        <label>Mật khẩu (tối thiểu 4 ký tự)</label>
+        <input id="reg-pass" type="password" placeholder="Nhập mật khẩu..." required autocomplete="new-password" />
+      </div>
+      <div class="field">
+        <label>Nhập lại mật khẩu</label>
+        <input id="reg-pass2" type="password" placeholder="Xác nhận mật khẩu..." required autocomplete="new-password" />
+      </div>
+      <div class="field">
+        <label>Phần dữ liệu phụ trách mặc định</label>
+        <select id="reg-slice">
+          <option value="all">Toàn bộ (655 mẫu)</option>
+          <option value="p3_1">Chia 3 người — Người 1: Test #1–252</option>
+          <option value="p3_2">Chia 3 người — Người 2: Test #253–505</option>
+          <option value="p3_3">Chia 3 người — Người 3: Kiểm tra chéo Train (150)</option>
+          <option value="p4_1">Chia 4 người — Người 1/4: Test #1–168</option>
+          <option value="p4_2">Chia 4 người — Người 2/4: Test #169–336</option>
+          <option value="p4_3">Chia 4 người — Người 3/4: Test #337–505</option>
+          <option value="p4_4">Chia 4 người — Người 4/4: Kiểm tra chéo Train (150)</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-primary" style="background:#0f766e;">Tạo tài khoản &amp; Bắt đầu duyệt</button>
+    </form>
+
+    <div class="auth-note">
+      💡 <strong>Lưu ý:</strong> Mỗi thành viên tự đăng ký 1 tài khoản trên thiết bị của mình. Tiến độ duyệt lưu tự động theo từng tài khoản (tắt máy không mất; dữ liệu cũ nếu có sẽ tự động gộp vào tài khoản đầu tiên bạn đăng nhập). Xong việc bấm <strong>⬇️ Tải kết quả (.json)</strong> gửi vào nhóm Zalo để trưởng nhóm gộp!
+    </div>
   </div>
 </div>
 
-<main>
-  <div id="kappa-banner" class="kappa-banner">
-    <div><strong>📊 Kiểm tra chéo Train Silver vs Người duyệt (Cohen's Kappa):</strong></div>
-    <div id="kappa-text">Chưa có mẫu kiểm tra chéo nào được duyệt.</div>
+<!-- ==================== MAIN APP SHELL ==================== -->
+<div id="app-shell">
+  <header>
+    <div class="brand">🏷️ Web Duyệt Nhãn Gold — ViMRHP Fashion</div>
+    <div class="user-box">
+      <select id="slice-select" onchange="applySlice()">
+        <option value="all">Toàn bộ (655 mẫu)</option>
+        <optgroup label="Chia 3 người (Khuyên dùng)">
+          <option value="p3_1">Người 1: Test #1–252 (252 mẫu)</option>
+          <option value="p3_2">Người 2: Test #253–505 (253 mẫu)</option>
+          <option value="p3_3">Người 3: Kiểm tra chéo Train (150 mẫu)</option>
+        </optgroup>
+        <optgroup label="Chia 4 người (Mỗi người ~164 mẫu)">
+          <option value="p4_1">Người 1/4: Test #1–168</option>
+          <option value="p4_2">Người 2/4: Test #169–336</option>
+          <option value="p4_3">Người 3/4: Test #337–505</option>
+          <option value="p4_4">Người 4/4: Kiểm tra chéo Train (150)</option>
+        </optgroup>
+        <optgroup label="Theo tập dữ liệu">
+          <option value="test_only">Chỉ Test Gold (505 mẫu)</option>
+          <option value="audit_only">Chỉ Kiểm tra chéo Train (150 mẫu)</option>
+        </optgroup>
+      </select>
+      <div class="user-pill">
+        <span id="user-avatar" class="avatar">U</span>
+        <span id="user-display">User</span>
+      </div>
+      <button class="btn-logout" onclick="handleLogout()">Đăng xuất</button>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="progress-wrap">
+      <strong id="pos-label">Đang tải dữ liệu...</strong>
+      <div class="bar"><div id="prog-bar" style="width:0%"></div></div>
+      <span id="prog-pct">0%</span>
+    </div>
+    <div class="tool-actions">
+      <select id="filter-mode" onchange="applyFilter(true)">
+        <option value="unreviewed">Chỉ xem mẫu CHƯA duyệt</option>
+        <option value="all">Xem TẤT CẢ trong phần của tôi</option>
+        <option value="ai_pos">Chỉ xem mẫu AI báo Lỗi (1)</option>
+        <option value="reviewed">Chỉ xem mẫu ĐÃ duyệt</option>
+      </select>
+      <input id="jump-input" type="text" placeholder="STT / review_id..." style="width:130px" onkeydown="if(event.key==='Enter') jumpTo()" />
+      <button class="btn-guide" onclick="openGuide()">📖 Quy tắc</button>
+      <button class="btn-download" onclick="downloadMyJson()">⬇️ Tải kết quả của tôi (.json)</button>
+      <button class="btn-merge" onclick="document.getElementById('merge-file-input').click()">📂 Gộp file cả team</button>
+      <input id="merge-file-input" type="file" accept=".json" multiple style="display:none" onchange="mergeTeamFiles(event)" />
+    </div>
   </div>
 
-  <div id="empty-state" class="card" style="display:none; text-align:center; padding:42px;">
-    <h2>🎉 Tuyệt vời! Bạn đã duyệt xong toàn bộ mẫu trong phần được chọn!</h2>
-    <p>Hãy bấm nút <strong>⬇️ Tải kết quả của tôi (.json)</strong> ở góc trên để gửi file nhẹ (~25 KB) vào nhóm Zalo cho trưởng nhóm nhé.</p>
-  </div>
+  <main>
+    <div id="kappa-banner" class="kappa-banner">
+      <div><strong>📊 Kiểm tra chéo Train Silver vs Người duyệt (Cohen's Kappa):</strong></div>
+      <div id="kappa-text">Chưa có mẫu kiểm tra chéo nào được duyệt.</div>
+    </div>
 
-  <div id="workspace" style="display:none;">
-    <div class="grid">
-      <div class="card">
-        <h3>
-          <span>📢 PHÍA QUẢNG CÁO (SHOP)</span>
-          <span id="ad-subcat" class="badge badge-blue"></span>
-        </h3>
-        <div class="img-stage"><img id="ad-main-img" src="" alt="Ảnh quảng cáo" onclick="zoomImg(this.src)" /></div>
-        <div class="meta-box">
-          <div class="meta-row"><span class="meta-label">Tên sản phẩm:</span> <span id="ad-name"></span></div>
-          <div class="meta-row"><span class="meta-label">Khách mua phân loại:</span> <span id="ad-variant" class="badge badge-amber"></span></div>
-          <div class="meta-row"><span class="meta-label">Chữ OCR ảnh QC:</span> <span id="ad-ocr"></span></div>
-          <div class="meta-row"><span class="meta-label">Mô tả ảnh QC (AI):</span> <span id="ad-caption"></span></div>
+    <div id="empty-state" class="card" style="display:none; text-align:center; padding:42px;">
+      <h2>🎉 Tuyệt vời! Bạn đã duyệt xong toàn bộ mẫu trong phần được chọn!</h2>
+      <p>Bấm nút <strong>⬇️ Tải kết quả của tôi (.json)</strong> ở góc trên để gửi file vào nhóm Zalo cho trưởng nhóm nhé.</p>
+    </div>
+
+    <div id="workspace" style="display:none;">
+      <div class="grid">
+        <!-- LEFT: AD SIDE WITH FULL GALLERY -->
+        <div class="card">
+          <h3>
+            <span>📢 PHÍA QUẢNG CÁO (SHOP)</span>
+            <span id="ad-subcat" class="badge badge-blue"></span>
+          </h3>
+          <div class="img-stage">
+            <img id="ad-main-img" src="" alt="Ảnh quảng cáo" onclick="zoomImg(this.src)" />
+            <span id="ad-match-badge" class="img-tag-overlay badge-green">🤖 Ảnh SigLIP chọn</span>
+          </div>
+          <div class="ad-picker-bar">
+            <span id="ad-gallery-label">Tất cả ảnh quảng cáo của SP (click để chọn lại nếu SigLIP ghép nhầm màu):</span>
+            <button id="btn-reset-siglip" class="btn-reset-siglip" onclick="resetToSiglipImg()">↩ Về ảnh SigLIP chọn</button>
+          </div>
+          <div id="ad-thumbs" class="thumbs"></div>
+          <div class="meta-box">
+            <div class="meta-row"><span class="meta-label">Tên sản phẩm:</span> <span id="ad-name"></span></div>
+            <div class="meta-row"><span class="meta-label">Khách mua phân loại:</span> <span id="ad-variant" class="badge badge-amber"></span></div>
+            <div class="meta-row"><span class="meta-label">Chữ OCR ảnh QC:</span> <span id="ad-ocr"></span></div>
+            <div class="meta-row"><span class="meta-label">Mô tả ảnh QC (AI):</span> <span id="ad-caption"></span></div>
+          </div>
+        </div>
+
+        <!-- RIGHT: REVIEW SIDE -->
+        <div class="card">
+          <h3>
+            <span>💬 PHÍA PHẢN HỒI KHÁCH HÀNG (THỰC TẾ)</span>
+            <span>
+              <span id="rev-group" class="badge badge-blue"></span>
+              <span id="rev-rating" class="badge badge-amber"></span>
+              <span id="rev-status" class="badge badge-green"></span>
+            </span>
+          </h3>
+          <div class="img-stage"><img id="rev-main-img" src="" alt="Ảnh khách chụp" onclick="zoomImg(this.src)" /></div>
+          <div class="meta-box">
+            <div class="meta-row"><span class="meta-label">Chi tiết:</span> <span id="rev-meta"></span></div>
+            <div class="meta-row"><span class="meta-label">Thẻ Shopee:</span> <span id="rev-tags"></span></div>
+            <div class="review-text"><strong>Bình luận:</strong> <span id="rev-text"></span></div>
+          </div>
         </div>
       </div>
 
-      <div class="card">
-        <h3>
-          <span>💬 PHÍA PHẢN HỒI KHÁCH HÀNG (THỰC TẾ)</span>
-          <span>
-            <span id="rev-group" class="badge badge-blue"></span>
-            <span id="rev-rating" class="badge badge-amber"></span>
-            <span id="rev-status" class="badge badge-green"></span>
-          </span>
-        </h3>
-        <div class="img-stage"><img id="rev-main-img" src="" alt="Ảnh khách chụp" onclick="zoomImg(this.src)" /></div>
-        <div class="meta-box">
-          <div class="meta-row"><span class="meta-label">Chi tiết:</span> <span id="rev-meta"></span></div>
-          <div class="meta-row"><span class="meta-label">Thẻ Shopee:</span> <span id="rev-tags"></span></div>
-          <div class="review-text"><strong>Bình luận:</strong> <span id="rev-text"></span></div>
+      <div class="ai-panel">
+        <div>
+          <strong>🤖 Gợi ý từ Gemini 3.5 Flash Lite:</strong>
+          <span id="ai-badges" style="margin-left:8px;"></span>
+          <div style="margin-top:4px; font-size:13.5px; color:#1e3a8a;" id="ai-reason"></div>
+        </div>
+        <button class="btn-accept-ai" onclick="acceptAiAndNext()">⚡ Đồng ý gợi ý AI &amp; Sang tiếp (<span class="kbd">Enter</span>)</button>
+      </div>
+
+      <div class="control-panel">
+        <div class="ctrl-grid">
+          <div>
+            <div class="ctrl-title">1. Sai lệch Hình ảnh (<code>visual_inconsistency</code>) — phím <span class="kbd">V</span></div>
+            <div class="pill-group" id="vis-group">
+              <button class="pill" data-v="0" onclick="setVis(0)">0: Khớp ảnh</button>
+              <button class="pill" data-v="1" onclick="setVis(1)">1: Lệch ảnh</button>
+              <button class="pill" data-v="-1" onclick="setVis(-1)">-1: Ảnh mờ/ẩn</button>
+            </div>
+          </div>
+          <div>
+            <div class="ctrl-title">2. Sai lệch Mô tả (<code>textual_inconsistency</code>) — phím <span class="kbd">T</span></div>
+            <div class="pill-group" id="txt-group">
+              <button class="pill" data-t="0" onclick="setTxt(0)">0: Khớp mô tả</button>
+              <button class="pill" data-t="1" onclick="setTxt(1)">1: Lệch mô tả</button>
+            </div>
+            <div style="margin-top:8px; font-size:13px;">
+              ⇒ Tổng thể: <strong id="overall-preview"></strong>
+            </div>
+          </div>
+          <div>
+            <div class="ctrl-title">3. Khía cạnh sai lệch (phím <span class="kbd">1</span>–<span class="kbd">5</span>)</div>
+            <div class="pill-group" id="asp-group">
+              <button class="pill" data-a="color" onclick="toggleAsp('color')">1. Màu sắc</button>
+              <button class="pill" data-a="material" onclick="toggleAsp('material')">2. Chất liệu</button>
+              <button class="pill" data-a="size_fit" onclick="toggleAsp('size_fit')">3. Form/Size</button>
+              <button class="pill" data-a="design" onclick="toggleAsp('design')">4. Kiểu dáng</button>
+              <button class="pill" data-a="defect" onclick="toggleAsp('defect')">5. Lỗi hỏng</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <button class="btn-nav" onclick="step(-1)">⬅ Trước (<span class="kbd">←</span>)</button>
+            <button class="btn-nav" onclick="step(1)">Bỏ qua ➡ (<span class="kbd">→</span>)</button>
+            <input id="human-note" type="text" placeholder="Ghi chú (gõ spam để loại rác nhận xu)..." style="width:270px" />
+          </div>
+          <button class="btn-save" onclick="saveCurrentAndNext()">✅ Lưu nhãn Gold &amp; Sang tiếp (<span class="kbd">Space</span> / <span class="kbd">Enter</span>)</button>
         </div>
       </div>
     </div>
-
-    <div class="ai-panel">
-      <div>
-        <strong>🤖 Gợi ý từ Gemini 3.5 Flash Lite:</strong>
-        <span id="ai-badges" style="margin-left:8px;"></span>
-        <div style="margin-top:4px; font-size:13.5px; color:#1e3a8a;" id="ai-reason"></div>
-      </div>
-      <button class="btn-accept-ai" onclick="acceptAiAndNext()">⚡ Đồng ý gợi ý AI & Sang tiếp (<span class="kbd">Enter</span>)</button>
-    </div>
-
-    <div class="control-panel">
-      <div class="ctrl-grid">
-        <div>
-          <div class="ctrl-title">1. Sai lệch Hình ảnh (<code>visual_inconsistency</code>) — phím <span class="kbd">V</span></div>
-          <div class="pill-group" id="vis-group">
-            <button class="pill" data-v="0" onclick="setVis(0)">0: Khớp ảnh</button>
-            <button class="pill" data-v="1" onclick="setVis(1)">1: Lệch ảnh</button>
-            <button class="pill" data-v="-1" onclick="setVis(-1)">-1: Ảnh mờ/ẩn</button>
-          </div>
-        </div>
-        <div>
-          <div class="ctrl-title">2. Sai lệch Mô tả (<code>textual_inconsistency</code>) — phím <span class="kbd">T</span></div>
-          <div class="pill-group" id="txt-group">
-            <button class="pill" data-t="0" onclick="setTxt(0)">0: Khớp mô tả</button>
-            <button class="pill" data-t="1" onclick="setTxt(1)">1: Lệch mô tả</button>
-          </div>
-          <div style="margin-top:8px; font-size:13px;">
-            ⇒ Tổng thể: <strong id="overall-preview"></strong>
-          </div>
-        </div>
-        <div>
-          <div class="ctrl-title">3. Khía cạnh sai lệch (phím <span class="kbd">1</span>–<span class="kbd">5</span>)</div>
-          <div class="pill-group" id="asp-group">
-            <button class="pill" data-a="color" onclick="toggleAsp('color')">1. Màu sắc</button>
-            <button class="pill" data-a="material" onclick="toggleAsp('material')">2. Chất liệu</button>
-            <button class="pill" data-a="size_fit" onclick="toggleAsp('size_fit')">3. Form/Size</button>
-            <button class="pill" data-a="design" onclick="toggleAsp('design')">4. Kiểu dáng</button>
-            <button class="pill" data-a="defect" onclick="toggleAsp('defect')">5. Lỗi hỏng</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="actions">
-        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-          <button class="btn-nav" onclick="step(-1)">⬅ Trước (<span class="kbd">←</span>)</button>
-          <button class="btn-nav" onclick="step(1)">Bỏ qua ➡ (<span class="kbd">→</span>)</button>
-          <input id="human-note" type="text" placeholder="Ghi chú ngắn (tùy chọn)..." style="width:220px" />
-        </div>
-        <button class="btn-save" onclick="saveCurrentAndNext()">✅ Lưu nhãn Gold & Sang tiếp (<span class="kbd">Space</span> / <span class="kbd">Enter</span>)</button>
-      </div>
-    </div>
-  </div>
-</main>
+  </main>
+</div>
 
 <div id="toast" class="toast"></div>
 <div id="img-modal" class="modal" onclick="this.style.display='none'"><img id="modal-img" src="" /></div>
 <div id="guide-modal" class="modal" onclick="if(event.target===this) this.style.display='none'">
   <div class="modal-card">
-    <h2 style="margin-top:0; color:#1e3a8a;">📖 Quy tắc Duyệt Nhãn Chuẩn (Cả team đọc kỹ)</h2>
+    <h2 style="margin-top:0; color:#1e3a8a;">📖 Quy tắc Duyệt Nhãn &amp; Sửa Ảnh SigLIP</h2>
     <ul>
-      <li><strong>Không nhìn số sao để đoán:</strong> Nếu khách bấm 5★ nhưng bình luận vẫn chê <em>"hơi mỏng, hơi nóng, hơi ngắn"</em> → vẫn chọn <strong>Lệch mô tả = 1</strong>. Ngược lại, 1★ chỉ vì <em>shipper giao chậm</em> mà hàng vẫn đúng → chọn <strong>0</strong>.</li>
-      <li><strong>Sai lệch Hình ảnh (<code>visual_inconsistency</code>):</strong>
+      <li><strong>Sửa ảnh quảng cáo nếu SigLIP chọn nhầm màu:</strong> Bên dưới ảnh quảng cáo có đủ toàn bộ ảnh sản phẩm của shop (ảnh có nhãn <strong>AI</strong> là ảnh SigLIP chọn). Nếu thấy SigLIP chọn sai màu (vd khách mua áo Trắng nhưng ảnh SigLIP chọn là áo Đen), chỉ cần <strong>click vào đúng ảnh áo Trắng</strong> trong dải ảnh để chọn lại trước khi bấm Lưu!</li>
+      <li><strong>Xử lý review rác / nhận xu:</strong>
         <ul>
-          <li><strong>0 (Khớp):</strong> Màu, kiểu dáng, họa tiết cơ bản giống ảnh mẫu (chấp nhận ảnh điện thoại tối/góc xấu).</li>
-          <li><strong>1 (Lệch ảnh):</strong> Sai màu rõ rệt, sai mẫu/logo, sai form (vd tay áo không ôm như ảnh) hoặc lộ vết rách/vỡ/bẩn.</li>
-          <li><strong>-1 (Mờ/Ẩn):</strong> Ảnh chụp bao bì chưa mở, màn hình đen, ảnh mờ hoặc không liên quan sản phẩm.</li>
+          <li>Nếu <strong>chữ là spam copy</strong> (lời bài hát, thơ, châm ngôn, *"hình ảnh mang tính nhận xu"*) → gõ chữ <code>spam</code> vào ô Ghi chú rồi bấm Lưu để tự động loại khỏi tập dữ liệu.</li>
+          <li>Nếu <strong>ảnh là ảnh nhận xu</strong> (móng tay, con mèo, gói hàng chưa mở) nhưng <strong>chữ vẫn nhận xét thật</strong> → chọn Ảnh = <code>-1</code> và chấm Mô tả theo chữ bình thường.</li>
         </ul>
       </li>
-      <li><strong>Sai lệch Mô tả (<code>textual_inconsistency</code>):</strong> <strong>1</strong> nếu khách phàn nàn về chất liệu, độ dày, kích thước/form, màu sắc, sai mẫu hoặc lỗi gia công; <strong>0</strong> nếu hài lòng.</li>
-      <li><strong>Lưu tự động:</strong> Mỗi lần bấm <code>Enter</code> / <code>Space</code> sẽ lưu ngay vào trình duyệt (tắt máy mở lại không mất). Làm xong bấm <strong>⬇️ Tải kết quả của tôi (.json)</strong> gửi vào nhóm Zalo!</li>
+      <li><strong>Không nhìn số sao để đoán:</strong> 5★ nhưng chê <em>"hơi mỏng, hơi nóng, hơi ngắn"</em> → vẫn chọn <strong>Lệch mô tả = 1</strong>. 1★ chỉ vì <em>shipper giao chậm</em> → chọn <strong>0</strong>.</li>
+      <li><strong>Phím tắt nhanh:</strong> <code>Enter</code>/<code>Space</code> (lưu &amp; sang tiếp), <code>V</code> (đổi nhãn ảnh), <code>T</code> (đổi nhãn chữ), <code>1</code>–<code>5</code> (chọn khía cạnh), <code>←</code>/<code>→</code> (chuyển mẫu).</li>
     </ul>
     <button class="btn-accept-ai" onclick="document.getElementById('guide-modal').style.display='none'">Đã hiểu, đóng hướng dẫn</button>
   </div>
 </div>
 
 <script>
-const STORAGE_KEY = 'vimrhp_fashion_gold_v1';
-const PROFILE_KEY = 'vimrhp_fashion_profile_v1';
+const USERS_KEY = 'vimrhp_users_db_v1';
+const SESSION_KEY = 'vimrhp_active_user_v1';
+const LEGACY_STORAGE_KEY = 'vimrhp_fashion_gold_v1';
 
+let currentUser = null;
 let rawItems = [];
 let sliceItems = [];
 let filteredItems = [];
 let curIdx = 0;
 let annotations = {};
-let formState = { vis: 0, txt: 0, aspects: [] };
+let formState = { vis: 0, txt: 0, aspects: [], selectedAdImg: '' };
+
+async function hashPassword(str) {
+  if (window.crypto && window.crypto.subtle) {
+    const buf = new TextEncoder().encode('vimrhp_salt_' + str);
+    const digest = await window.crypto.subtle.digest('SHA-256', buf);
+    return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
+  }
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return 'fb_' + (h >>> 0).toString(16);
+}
+
+function loadUsers() {
+  try { return JSON.parse(localStorage.getItem(USERS_KEY) || '{}'); } catch { return {}; }
+}
+
+function saveUsers(u) {
+  localStorage.setItem(USERS_KEY, JSON.stringify(u));
+}
+
+function userAnnKey(username) {
+  return 'vimrhp_gold_user_' + username;
+}
+
+function setAuthTab(mode) {
+  document.getElementById('tab-login').classList.toggle('active', mode === 'login');
+  document.getElementById('tab-register').classList.toggle('active', mode === 'register');
+  document.getElementById('login-form').style.display = mode === 'login' ? 'block' : 'none';
+  document.getElementById('register-form').style.display = mode === 'register' ? 'block' : 'none';
+  showAuthError('');
+}
+
+function showAuthError(msg) {
+  const el = document.getElementById('auth-err');
+  el.textContent = msg;
+  el.style.display = msg ? 'block' : 'none';
+}
+
+async function handleRegister(ev) {
+  ev.preventDefault();
+  const fullname = document.getElementById('reg-fullname').value.trim();
+  const username = document.getElementById('reg-user').value.trim().toLowerCase();
+  const pass = document.getElementById('reg-pass').value;
+  const pass2 = document.getElementById('reg-pass2').value;
+  const defaultSlice = document.getElementById('reg-slice').value;
+
+  if (!/^[a-z0-9_.-]{2,24}$/.test(username)) {
+    return showAuthError('Tên đăng nhập chỉ gồm chữ thường không dấu, số, _, ., - (2–24 ký tự).');
+  }
+  if (pass.length < 4) return showAuthError('Mật khẩu cần tối thiểu 4 ký tự.');
+  if (pass !== pass2) return showAuthError('Mật khẩu nhập lại không khớp.');
+
+  const users = loadUsers();
+  if (users[username]) return showAuthError('Tên đăng nhập "' + username + '" đã tồn tại. Hãy đăng nhập hoặc chọn tên khác.');
+
+  users[username] = {
+    username,
+    fullname: fullname || username,
+    passHash: await hashPassword(pass),
+    slice: defaultSlice,
+    created_at: new Date().toISOString(),
+  };
+  saveUsers(users);
+  enterApp(users[username]);
+}
+
+async function handleLogin(ev) {
+  ev.preventDefault();
+  const username = document.getElementById('login-user').value.trim().toLowerCase();
+  const pass = document.getElementById('login-pass').value;
+  const users = loadUsers();
+  const u = users[username];
+  if (!u) return showAuthError('Không tìm thấy tài khoản "' + username + '". Hãy chuyển sang tab Đăng ký tài khoản!');
+  const h = await hashPassword(pass);
+  if (u.passHash !== h) return showAuthError('Sai mật khẩu, vui lòng kiểm tra lại.');
+  enterApp(u);
+}
+
+function handleLogout() {
+  localStorage.removeItem(SESSION_KEY);
+  currentUser = null;
+  document.getElementById('app-shell').style.display = 'none';
+  document.getElementById('auth-screen').style.display = 'flex';
+  document.getElementById('login-pass').value = '';
+  setAuthTab('login');
+}
+
+function migrateLegacyIfAny(username) {
+  const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+  if (!legacyRaw) return;
+  try {
+    const legacyObj = JSON.parse(legacyRaw);
+    if (Object.keys(legacyObj).length > 0) {
+      const existing = JSON.parse(localStorage.getItem(userAnnKey(username)) || '{}');
+      const merged = { ...legacyObj, ...existing };
+      localStorage.setItem(userAnnKey(username), JSON.stringify(merged));
+      localStorage.removeItem(LEGACY_STORAGE_KEY);
+      showToast('Đã tự động chuyển ' + Object.keys(legacyObj).length + ' mẫu bạn duyệt trước đó vào tài khoản này!');
+    }
+  } catch {}
+}
+
+async function enterApp(userObj) {
+  currentUser = userObj;
+  localStorage.setItem(SESSION_KEY, userObj.username);
+  migrateLegacyIfAny(userObj.username);
+  try {
+    annotations = JSON.parse(localStorage.getItem(userAnnKey(userObj.username)) || '{}');
+  } catch {
+    annotations = {};
+  }
+
+  document.getElementById('auth-screen').style.display = 'none';
+  document.getElementById('app-shell').style.display = 'block';
+  document.getElementById('user-display').textContent = userObj.fullname + ' (@' + userObj.username + ')';
+  document.getElementById('user-avatar').textContent = (userObj.fullname || userObj.username).charAt(0).toUpperCase();
+  document.getElementById('slice-select').value = userObj.slice || 'all';
+
+  if (!rawItems.length) {
+    try {
+      const res = await fetch('data/items.json');
+      rawItems = await res.json();
+    } catch (e) {
+      document.getElementById('pos-label').textContent = 'Lỗi tải data/items.json: ' + e.message;
+      return;
+    }
+  }
+  applySlice();
+}
+
+function saveUserAnnotations() {
+  if (!currentUser) return;
+  localStorage.setItem(userAnnKey(currentUser.username), JSON.stringify(annotations));
+}
 
 function showToast(msg) {
   const el = document.getElementById('toast');
   el.textContent = msg;
   el.style.display = 'block';
   clearTimeout(window._tt);
-  window._tt = setTimeout(() => { el.style.display = 'none'; }, 2200);
+  window._tt = setTimeout(() => { el.style.display = 'none'; }, 2400);
 }
 
 function zoomImg(src) {
@@ -303,26 +603,6 @@ function zoomImg(src) {
 
 function openGuide() {
   document.getElementById('guide-modal').style.display = 'flex';
-}
-
-function loadLocal() {
-  try { annotations = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { annotations = {}; }
-  try {
-    const p = JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}');
-    if (p.name) document.getElementById('annotator-name').value = p.name;
-    if (p.slice) document.getElementById('slice-select').value = p.slice;
-  } catch {}
-}
-
-function saveLocal() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(annotations));
-}
-
-function saveProfile() {
-  localStorage.setItem(PROFILE_KEY, JSON.stringify({
-    name: document.getElementById('annotator-name').value.trim(),
-    slice: document.getElementById('slice-select').value,
-  }));
 }
 
 function computeKappa(pairs) {
@@ -346,7 +626,7 @@ function updateKappaBanner() {
   const ovP = [], txP = [], viP = [];
   for (const it of auditItems) {
     const g = annotations[it.review_id];
-    if (!g) continue;
+    if (!g || (g.note || '').toLowerCase().includes('spam')) continue;
     ovP.push([g.overall_inconsistency, it.ai_ov]);
     txP.push([g.textual_inconsistency, it.ai_txt]);
     if (g.visual_inconsistency !== -1 && it.ai_vis !== -1) viP.push([g.visual_inconsistency, it.ai_vis]);
@@ -365,8 +645,15 @@ function updateKappaBanner() {
 }
 
 function applySlice() {
-  saveProfile();
   const v = document.getElementById('slice-select').value;
+  if (currentUser) {
+    const users = loadUsers();
+    if (users[currentUser.username]) {
+      users[currentUser.username].slice = v;
+      saveUsers(users);
+      currentUser.slice = v;
+    }
+  }
   const testOnly = rawItems.filter((x) => x.group === 'test');
   const auditOnly = rawItems.filter((x) => x.group === 'train_audit');
 
@@ -429,6 +716,55 @@ function toggleAsp(a) {
   renderPills();
 }
 
+function renderAdGallery(it) {
+  const adImgs = (it.all_ad_imgs && it.all_ad_imgs.length) ? it.all_ad_imgs : [it.ad_img];
+  const isSiglip = formState.selectedAdImg === it.ad_img;
+
+  document.getElementById('ad-main-img').src = 'images/' + formState.selectedAdImg;
+  const badge = document.getElementById('ad-match-badge');
+  const resetBtn = document.getElementById('btn-reset-siglip');
+  if (isSiglip) {
+    badge.textContent = '🤖 Ảnh SigLIP chọn';
+    badge.className = 'img-tag-overlay badge-green';
+    resetBtn.style.display = 'none';
+  } else {
+    badge.textContent = '✏️ Bạn đã chọn lại ảnh QC đúng';
+    badge.className = 'img-tag-overlay badge-purple';
+    resetBtn.style.display = 'inline-block';
+  }
+  document.getElementById('ad-gallery-label').textContent =
+    'Tất cả ' + adImgs.length + ' ảnh quảng cáo của SP (nhãn AI = SigLIP chọn; click ảnh khác để đổi lại màu đúng):';
+
+  const container = document.getElementById('ad-thumbs');
+  container.innerHTML = '';
+  adImgs.forEach((p) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'thumb-wrap' + (p === formState.selectedAdImg ? ' selected' : '') + (p === it.ad_img ? ' is-siglip' : '');
+    const im = document.createElement('img');
+    im.src = 'images/' + p;
+    im.loading = 'lazy';
+    wrap.appendChild(im);
+    if (p === it.ad_img) {
+      const chip = document.createElement('span');
+      chip.className = 'thumb-ai-chip';
+      chip.textContent = 'AI';
+      wrap.appendChild(chip);
+    }
+    wrap.onclick = () => {
+      formState.selectedAdImg = p;
+      renderAdGallery(it);
+    };
+    container.appendChild(wrap);
+  });
+}
+
+function resetToSiglipImg() {
+  if (!filteredItems.length) return;
+  const it = filteredItems[curIdx];
+  formState.selectedAdImg = it.ad_img;
+  renderAdGallery(it);
+}
+
 function renderCurrent() {
   const doneInSlice = sliceItems.filter((x) => Boolean(annotations[x.review_id])).length;
   const pct = sliceItems.length ? Math.round((doneInSlice / sliceItems.length) * 100) : 0;
@@ -452,10 +788,11 @@ function renderCurrent() {
     vis: saved ? saved.visual_inconsistency : Number(it.ai_vis ?? 0),
     txt: saved ? saved.textual_inconsistency : Number(it.ai_txt ?? 0),
     aspects: saved ? (saved.inconsistency_aspects || []).slice() : (it.ai_asp || []).slice(),
+    selectedAdImg: (saved && saved.matched_ad_image) ? saved.matched_ad_image : it.ad_img,
   };
 
   document.getElementById('ad-subcat').textContent = it.sub_category;
-  document.getElementById('ad-main-img').src = 'images/' + it.ad_img;
+  renderAdGallery(it);
   document.getElementById('ad-name').textContent = it.product_name;
   document.getElementById('ad-variant').textContent = it.variant || '(không rõ)';
   document.getElementById('ad-ocr').textContent = it.ocr || '(không có chữ trên ảnh)';
@@ -486,19 +823,24 @@ function renderCurrent() {
 }
 
 function commitSave(vis, txt, aspects) {
-  if (!filteredItems.length) return;
+  if (!filteredItems.length || !currentUser) return;
   const it = filteredItems[curIdx];
   const ov = (vis === 1 || txt === 1) ? 1 : 0;
+  const adImgChanged = formState.selectedAdImg !== it.ad_img;
   annotations[it.review_id] = {
     visual_inconsistency: vis,
     textual_inconsistency: txt,
     overall_inconsistency: ov,
     inconsistency_aspects: ov === 1 ? aspects : [],
+    matched_ad_image: formState.selectedAdImg,
+    siglip_ad_image: it.ad_img,
+    ad_img_corrected: adImgChanged,
     note: document.getElementById('human-note').value.trim(),
-    annotator: document.getElementById('annotator-name').value.trim() || 'member',
+    annotator: currentUser.username,
+    annotator_fullname: currentUser.fullname,
     updated_at: new Date().toISOString(),
   };
-  saveLocal();
+  saveUserAnnotations();
   updateKappaBanner();
 
   const mode = document.getElementById('filter-mode').value;
@@ -508,7 +850,7 @@ function commitSave(vis, txt, aspects) {
   } else if (curIdx < filteredItems.length - 1) {
     curIdx++;
   }
-  showToast('✅ Đã lưu Gold cho mẫu ' + it.review_id);
+  showToast(adImgChanged ? '✅ Đã lưu Gold + cập nhật ảnh QC mới!' : '✅ Đã lưu Gold cho mẫu ' + it.review_id);
   renderCurrent();
 }
 
@@ -557,9 +899,9 @@ function downloadJsonFile(filename, dataObj) {
 function downloadMyJson() {
   const count = Object.keys(annotations).length;
   if (!count) { alert('Bạn chưa duyệt mẫu nào!'); return; }
-  const name = (document.getElementById('annotator-name').value.trim() || 'member').replace(/[^a-zA-Z0-9_-]/g, '_');
+  const uname = currentUser ? currentUser.username : 'member';
   const day = new Date().toISOString().slice(0, 10);
-  downloadJsonFile('gold_' + name + '_' + day + '.json', annotations);
+  downloadJsonFile('gold_' + uname + '_' + day + '.json', annotations);
   showToast('⬇️ Đã tải file kết quả (' + count + ' mẫu)!');
 }
 
@@ -567,14 +909,12 @@ async function mergeTeamFiles(ev) {
   const files = Array.from(ev.target.files || []);
   if (!files.length) return;
   let merged = { ...annotations };
-  let added = 0;
   for (const f of files) {
     try {
       const obj = JSON.parse(await f.text());
       for (const [rid, val] of Object.entries(obj)) {
         if (!merged[rid] || (val.updated_at || '') >= (merged[rid].updated_at || '')) {
           merged[rid] = val;
-          added++;
         }
       }
     } catch (e) {
@@ -582,21 +922,23 @@ async function mergeTeamFiles(ev) {
     }
   }
   annotations = merged;
-  saveLocal();
+  saveUserAnnotations();
   updateKappaBanner();
   applyFilter(false);
   const totalMerged = Object.keys(annotations).length;
+  const correctedImgs = Object.values(annotations).filter((x) => x.ad_img_corrected).length;
   downloadJsonFile('gold_annotations_merged.json', annotations);
   alert(
     'GỘP THÀNH CÔNG ' + files.length + ' FILE!\n\n' +
-    '• Tổng số mẫu Gold sau khi gộp: ' + totalMerged + ' / 655 mẫu.\n' +
-    '• Đã tự động tải xuống file gold_annotations_merged.json.\n' +
-    '• Copy file này vào data/processed/gold_annotations.json trên máy chính để xuất dữ liệu huấn luyện!'
+    '• Tổng mẫu Gold sau khi gộp: ' + totalMerged + ' / 655 mẫu.\n' +
+    '• Số mẫu đã hiệu đính lại ảnh quảng cáo SigLIP: ' + correctedImgs + ' mẫu.\n' +
+    '• Đã tự động tải gold_annotations_merged.json để bỏ vào data/processed/team_submissions/!'
   );
   ev.target.value = '';
 }
 
 document.addEventListener('keydown', (e) => {
+  if (!currentUser) return;
   if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
   if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); saveCurrentAndNext(); }
   else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
@@ -612,14 +954,15 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-(async function init() {
-  loadLocal();
-  try {
-    const res = await fetch('data/items.json');
-    rawItems = await res.json();
-    applySlice();
-  } catch (e) {
-    document.getElementById('pos-label').textContent = 'Lỗi tải data/items.json: ' + e.message;
+// Auto-restore active session if already logged in
+(function boot() {
+  const savedUname = localStorage.getItem(SESSION_KEY);
+  const users = loadUsers();
+  if (savedUname && users[savedUname]) {
+    enterApp(users[savedUname]);
+  } else {
+    // Default to Register tab if no user exists yet on this browser
+    setAuthTab(Object.keys(users).length ? 'login' : 'register');
   }
 })();
 </script>
